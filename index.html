@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Proyectos Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .contenedor {
+            flex: 1;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .enlaces {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* Flip Card Styles */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid #764ba2;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transform: rotateY(180deg);
+            border: 3px solid #f5576c;
+        }
+
+        .enlace {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .flip-card:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Colores diferentes para cada tarjeta */
+        .flip-card:nth-child(1) .flip-card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .flip-card:nth-child(1) .flip-card-back {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+        }
+
+        .flip-card:nth-child(2) .flip-card-front {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .flip-card:nth-child(2) .flip-card-back {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .flip-card:nth-child(3) .flip-card-front {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .flip-card:nth-child(3) .flip-card-back {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .flip-card:nth-child(4) .flip-card-front {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .flip-card:nth-child(4) .flip-card-back {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .flip-card:nth-child(5) .flip-card-front {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .flip-card:nth-child(5) .flip-card-back {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);
+        }
+
+        .flip-card:nth-child(6) .flip-card-front {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .flip-card:nth-child(6) .flip-card-back {
+            background: linear-gradient(135deg, #ffa751 0%, #ffe259 100%);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .enlaces {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .flip-card {
+                height: 200px;
+            }
+
+            .flip-card-front, .flip-card-back {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌈 Els meus projectes web</h1>
+        <p>Explora les meves creacions interactives</p>
+    </header>
+
+    <div class="contenedor">
+        <div class="enlaces">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">🎨 Anime expressions</div>
+                    <div class="flip-card-back"> 
+                        <a href="https://mariiaescamiilla.github.io/anime_expressions_starter/" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white;">Clic aquí</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">⭐ Top 5 Emojis</div>
+                    <div class="flip-card-back">
+                        <a href="https://mariiaescamiilla.github.io/top_5_emojis/" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white;">Clic aquí</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">🎴 Flip Treat Webcards</div>
+                    <div class="flip-card-back">
+                        <a href="https://mariiaescamiilla.github.io/Flip_treat_webcards/" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white;">Clic aquí</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">🥳 Mood Broad</div>
+                    <div class="flip-card-back">
+                        <a href="https://mariiaescamiilla.github.io/Mood_broad/" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white;">Clic aquí</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">🛍️ Sell Me Something</div>
+                    <div class="flip-card-back">
+                        <a href="https://mariiaescamiilla.github.io/sell_me_something/" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white;">Clic aquí</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front"> 🏗️ Build a webpage</div>
+                    <div class="flip-card-back">
+                        <a href="https://mariiaescamiilla.github.io/llibres/" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white;">Clic aquí</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p> María Escamilla | Web interactiva 💖</p>
+    </footer>
+</body>
+</html>
